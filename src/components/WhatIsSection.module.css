@@ -1,0 +1,176 @@
+.section {
+  padding: var(--section-pad);
+  position: relative;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+/* ── Copy ─────────────────────────────── */
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.desc {
+  font-size: 1rem;
+  color: var(--text-sub);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+  max-width: 440px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-sub);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pill:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+
+/* ── Diagram ──────────────────────────── */
+
+.diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(239, 68, 68, 0.2);
+  animation: spin 25s linear infinite;
+}
+
+.centerNode {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.18), rgba(249, 115, 22, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.2), 0 0 60px rgba(249, 115, 22, 0.1);
+  justify-content: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.centerIcon {
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
+}
+
+.centerLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top    { top: 0;    left: 50%; transform: translateX(-50%); }
+.right  { right: 0;  top: 50%;  transform: translateY(-50%); }
+.bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+.left   { left: 0;   top: 50%;  transform: translateY(-50%); }
+
+.nodeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(12, 8, 6, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 1.1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+  min-width: 64px;
+  text-align: center;
+}
+
+.nodeCard:hover {
+  border-color: var(--primary);
+  transform: scale(1.06);
+}
+
+.nodeLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  white-space: nowrap;
+}
+
+.nodeLine {
+  position: absolute;
+  background: linear-gradient(to var(--dir, right), rgba(239, 68, 68, 0.4), transparent);
+  pointer-events: none;
+}
+
+.top    .nodeLine { width: 1px; height: 40%; bottom: 100%; left: 50%; transform: translateX(-50%); }
+.right  .nodeLine { height: 1px; width: 40%; right: 100%; top: 50%; transform: translateY(-50%); }
+.bottom .nodeLine { width: 1px; height: 40%; top: 100%;  left: 50%; transform: translateX(-50%); }
+.left   .nodeLine { height: 1px; width: 40%; left: 100%; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .diagram { max-width: 280px; }
+}
